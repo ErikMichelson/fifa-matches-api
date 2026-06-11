@@ -76,7 +76,7 @@ new FifaMatchesClient({
 All data retrieval methods are async and automatically refresh the cache if it's expired.
 
 | Method                      | Description                                        |
-|-----------------------------|----------------------------------------------------|
+| --------------------------- | -------------------------------------------------- |
 | `ready()`                   | Wait for initial data fetch to complete            |
 | `refresh()`                 | Manually refresh the cache                         |
 | `getAllMatches()`           | Get all matches                                    |

@@ -102,7 +102,8 @@ export class FifaMatchesClient {
       const response = await fetch(url.toString(), {
         headers: {
           Accept: "application/json",
-          "User-Agent": "fifa-matches-api/1.0.0 (+https://github.com/ErikMichelson/fifa-matches-api)"
+          "User-Agent":
+            "fifa-matches-api/1.0.0 (+https://github.com/ErikMichelson/fifa-matches-api)",
         },
       });
 
