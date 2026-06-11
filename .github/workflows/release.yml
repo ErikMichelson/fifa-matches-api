@@ -1,0 +1,24 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  publish:
+    name: Publish to npm
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: voidzero-dev/setup-vp@v1
+        with:
+          node-version: lts/*
+          cache: true
+          registry-url: https://registry.npmjs.org
+      - run: vp check
+      - run: vp pack
+      - run: vp pm stage publish --provenance -- --no-git-checks

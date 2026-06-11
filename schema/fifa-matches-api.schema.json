@@ -1,0 +1,515 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://api.fifa.com/api/v3/calendar/matches.schema.json",
+  "title": "Matches API Response",
+  "description": "JSON Schema for the FIFA matches API response",
+  "type": "object",
+  "required": ["ContinuationToken", "ContinuationHash", "Results"],
+  "properties": {
+    "ContinuationToken": {
+      "type": ["string", "null"],
+      "description": "Token for paginating through results. Null when all results are returned."
+    },
+    "ContinuationHash": {
+      "type": ["string", "null"],
+      "description": "Hash for continuation. Null when all results are returned."
+    },
+    "Results": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/Match" },
+      "description": "Array of match objects"
+    }
+  },
+  "$defs": {
+    "LocalizedString": {
+      "type": "object",
+      "required": ["Locale", "Description"],
+      "properties": {
+        "Locale": {
+          "type": "string",
+          "description": "BCP 47 locale tag (e.g., 'en-GB')"
+        },
+        "Description": {
+          "type": "string",
+          "description": "Localized text value"
+        }
+      },
+      "additionalProperties": false
+    },
+    "Team": {
+      "type": "object",
+      "required": [
+        "IdTeam",
+        "PictureUrl",
+        "IdCountry",
+        "TeamType",
+        "AgeType",
+        "TeamName",
+        "Abbreviation",
+        "ShortClubName",
+        "FootballType",
+        "Gender",
+        "IdAssociation"
+      ],
+      "properties": {
+        "Score": {
+          "type": ["integer", "null"],
+          "description": "Current score for this team"
+        },
+        "Side": {
+          "type": ["string", "null"],
+          "description": "Side of the field"
+        },
+        "IdTeam": {
+          "type": "string",
+          "description": "Unique team identifier"
+        },
+        "PictureUrl": {
+          "type": "string",
+          "format": "uri",
+          "description": "URL template for team flag/logo image"
+        },
+        "IdCountry": {
+          "type": "string",
+          "description": "3-letter FIFA country code",
+          "pattern": "^[A-Z]{3}$"
+        },
+        "Tactics": {
+          "type": ["string", "null"],
+          "description": "Team tactics/formation"
+        },
+        "TeamType": {
+          "type": "integer",
+          "description": "Team type identifier"
+        },
+        "AgeType": {
+          "type": "integer",
+          "description": "Age category type"
+        },
+        "TeamName": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/LocalizedString" },
+          "minItems": 1,
+          "description": "Localized team name(s)"
+        },
+        "Abbreviation": {
+          "type": "string",
+          "description": "3-letter team abbreviation",
+          "pattern": "^[A-Z]{3}$"
+        },
+        "ShortClubName": {
+          "type": "string",
+          "description": "Short display name for the team"
+        },
+        "FootballType": {
+          "type": "integer",
+          "description": "Football type identifier"
+        },
+        "Gender": {
+          "type": "integer",
+          "description": "Gender category (1 = Men's)"
+        },
+        "IdAssociation": {
+          "type": "string",
+          "description": "3-letter FIFA association code",
+          "pattern": "^[A-Z]{3}$"
+        }
+      },
+      "additionalProperties": false
+    },
+    "StadiumProperties": {
+      "type": "object",
+      "required": ["IdIFES"],
+      "properties": {
+        "IdIFES": {
+          "type": "string",
+          "description": "IFES (FIFA Electronic System) identifier"
+        }
+      },
+      "additionalProperties": false
+    },
+    "Stadium": {
+      "type": "object",
+      "required": ["IdStadium", "Name", "Roof", "IdCity", "CityName", "IdCountry", "Properties"],
+      "properties": {
+        "IdStadium": {
+          "type": "string",
+          "description": "Unique stadium identifier"
+        },
+        "Name": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/LocalizedString" },
+          "minItems": 1,
+          "description": "Localized stadium name(s)"
+        },
+        "Capacity": {
+          "type": ["integer", "null"],
+          "description": "Stadium seating capacity"
+        },
+        "WebAddress": {
+          "type": ["string", "null"],
+          "description": "Stadium website URL"
+        },
+        "Built": {
+          "type": ["string", "null"],
+          "description": "Year the stadium was built"
+        },
+        "Roof": {
+          "type": "boolean",
+          "description": "Whether the stadium has a roof"
+        },
+        "Turf": {
+          "type": ["string", "null"],
+          "description": "Type of playing surface"
+        },
+        "IdCity": {
+          "type": "string",
+          "description": "Unique city identifier"
+        },
+        "CityName": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/LocalizedString" },
+          "minItems": 1,
+          "description": "Localized city name(s)"
+        },
+        "IdCountry": {
+          "type": "string",
+          "description": "3-letter FIFA country code",
+          "pattern": "^[A-Z]{3}$"
+        },
+        "PostalCode": {
+          "type": ["string", "null"],
+          "description": "Postal/ZIP code"
+        },
+        "Street": {
+          "type": ["string", "null"],
+          "description": "Street address"
+        },
+        "Email": {
+          "type": ["string", "null"],
+          "description": "Contact email"
+        },
+        "Fax": {
+          "type": ["string", "null"],
+          "description": "Fax number"
+        },
+        "Phone": {
+          "type": ["string", "null"],
+          "description": "Phone number"
+        },
+        "AffiliationCountry": {
+          "type": ["string", "null"],
+          "description": "Affiliation country"
+        },
+        "AffiliationRegion": {
+          "type": ["string", "null"],
+          "description": "Affiliation region"
+        },
+        "Latitude": {
+          "type": ["number", "null"],
+          "description": "GPS latitude"
+        },
+        "Longitude": {
+          "type": ["number", "null"],
+          "description": "GPS longitude"
+        },
+        "Length": {
+          "type": ["integer", "null"],
+          "description": "Pitch length in meters"
+        },
+        "Width": {
+          "type": ["integer", "null"],
+          "description": "Pitch width in meters"
+        },
+        "Properties": {
+          "$ref": "#/$defs/StadiumProperties"
+        },
+        "IsUpdateable": {
+          "type": ["boolean", "null"],
+          "description": "Whether stadium data is updateable"
+        }
+      },
+      "additionalProperties": false
+    },
+    "Official": {
+      "type": "object",
+      "required": ["IdCountry", "OfficialId", "NameShort", "Name", "OfficialType", "TypeLocalized"],
+      "properties": {
+        "IdCountry": {
+          "type": "string",
+          "description": "3-letter FIFA country code of the official",
+          "pattern": "^[A-Z]{3}$"
+        },
+        "OfficialId": {
+          "type": "string",
+          "description": "Unique official identifier"
+        },
+        "NameShort": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/LocalizedString" },
+          "minItems": 1,
+          "description": "Localized short name"
+        },
+        "Name": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/LocalizedString" },
+          "minItems": 1,
+          "description": "Localized full name"
+        },
+        "OfficialType": {
+          "type": "integer",
+          "description": "Official type (1 = Referee)"
+        },
+        "TypeLocalized": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/LocalizedString" },
+          "minItems": 1,
+          "description": "Localized official role title"
+        }
+      },
+      "additionalProperties": false
+    },
+    "MatchProperties": {
+      "type": "object",
+      "required": ["IdIFES"],
+      "properties": {
+        "IdIFES": {
+          "type": "string",
+          "description": "IFES (FIFA Electronic System) identifier for the match"
+        }
+      },
+      "additionalProperties": false
+    },
+    "Match": {
+      "type": "object",
+      "required": [
+        "IdCompetition",
+        "IdSeason",
+        "IdStage",
+        "IdMatch",
+        "Date",
+        "LocalDate",
+        "MatchStatus",
+        "ResultType",
+        "MatchNumber",
+        "TimeDefined",
+        "OfficialityStatus",
+        "PlaceHolderA",
+        "PlaceHolderB",
+        "StageName",
+        "GroupName",
+        "CompetitionName",
+        "SeasonName",
+        "SeasonShortName",
+        "Home",
+        "Away",
+        "Stadium",
+        "Officials",
+        "Properties"
+      ],
+      "properties": {
+        "IdCompetition": {
+          "type": "string",
+          "description": "Competition identifier"
+        },
+        "IdSeason": {
+          "type": "string",
+          "description": "Season identifier"
+        },
+        "IdStage": {
+          "type": "string",
+          "description": "Stage identifier (group stage, knockout round, etc.)"
+        },
+        "IdGroup": {
+          "type": ["string", "null"],
+          "description": "Group identifier (null for knockout matches)"
+        },
+        "Weather": {
+          "type": ["string", "null"],
+          "description": "Weather conditions"
+        },
+        "Attendance": {
+          "type": ["integer", "null"],
+          "description": "Match attendance"
+        },
+        "IdMatch": {
+          "type": "string",
+          "description": "Unique match identifier"
+        },
+        "MatchDay": {
+          "type": ["string", "null"],
+          "description": "Match day label"
+        },
+        "Date": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Match date/time in UTC (ISO 8601)"
+        },
+        "LocalDate": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Match date/time in local timezone (ISO 8601)"
+        },
+        "HomeTeamScore": {
+          "type": ["integer", "null"],
+          "description": "Home team final score"
+        },
+        "AwayTeamScore": {
+          "type": ["integer", "null"],
+          "description": "Away team final score"
+        },
+        "AggregateHomeTeamScore": {
+          "type": ["integer", "null"],
+          "description": "Home team aggregate score (for two-legged ties)"
+        },
+        "AggregateAwayTeamScore": {
+          "type": ["integer", "null"],
+          "description": "Away team aggregate score (for two-legged ties)"
+        },
+        "HomeTeamPenaltyScore": {
+          "type": ["integer", "null"],
+          "description": "Home team penalty shootout score"
+        },
+        "AwayTeamPenaltyScore": {
+          "type": ["integer", "null"],
+          "description": "Away team penalty shootout score"
+        },
+        "LastPeriodUpdate": {
+          "type": ["string", "null"],
+          "description": "Last period update timestamp"
+        },
+        "Leg": {
+          "type": ["string", "null"],
+          "description": "Leg number for two-legged ties"
+        },
+        "IsHomeMatch": {
+          "type": ["boolean", "null"],
+          "description": "Whether this is a home match for one of the teams"
+        },
+        "IsTicketSalesAllowed": {
+          "type": ["boolean", "null"],
+          "description": "Whether ticket sales are allowed"
+        },
+        "MatchTime": {
+          "type": ["string", "null"],
+          "description": "Current match time (e.g., '45+2')"
+        },
+        "SecondHalfTime": {
+          "type": ["string", "null"],
+          "description": "Second half time"
+        },
+        "FirstHalfTime": {
+          "type": ["string", "null"],
+          "description": "First half time"
+        },
+        "FirstHalfExtraTime": {
+          "type": ["string", "null"],
+          "description": "First half of extra time"
+        },
+        "SecondHalfExtraTime": {
+          "type": ["string", "null"],
+          "description": "Second half of extra time"
+        },
+        "Winner": {
+          "type": ["string", "null"],
+          "description": "Winner identifier"
+        },
+        "MatchReportUrl": {
+          "type": ["string", "null"],
+          "format": "uri",
+          "description": "URL to the match report"
+        },
+        "PlaceHolderA": {
+          "type": "string",
+          "description": "Placeholder for team A (e.g., 'A1', '2A', '3ABCDF')"
+        },
+        "PlaceHolderB": {
+          "type": "string",
+          "description": "Placeholder for team B (e.g., 'A2', '2B', '3AEHIJ')"
+        },
+        "BallPossession": {
+          "type": ["string", "null"],
+          "description": "Ball possession percentage"
+        },
+        "MatchStatus": {
+          "type": "integer",
+          "description": "Match status code (1 = Scheduled)"
+        },
+        "ResultType": {
+          "type": "integer",
+          "description": "Result type code"
+        },
+        "MatchNumber": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 104,
+          "description": "Sequential match number (1-104)"
+        },
+        "TimeDefined": {
+          "type": "boolean",
+          "description": "Whether the match time is confirmed"
+        },
+        "OfficialityStatus": {
+          "type": "integer",
+          "description": "Officiality status code"
+        },
+        "MatchLegInfo": {
+          "type": ["string", "null"],
+          "description": "Leg information for two-legged ties"
+        },
+        "IsUpdateable": {
+          "type": ["boolean", "null"],
+          "description": "Whether match data is updateable"
+        },
+        "StageName": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/LocalizedString" },
+          "minItems": 1,
+          "description": "Localized stage name (e.g., 'First Stage', 'Final')"
+        },
+        "GroupName": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/LocalizedString" },
+          "description": "Localized group name (empty for knockout matches)"
+        },
+        "CompetitionName": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/LocalizedString" },
+          "minItems": 1,
+          "description": "Localized competition name"
+        },
+        "SeasonName": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/LocalizedString" },
+          "minItems": 1,
+          "description": "Localized season name"
+        },
+        "SeasonShortName": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/LocalizedString" },
+          "description": "Localized short season name"
+        },
+        "Home": {
+          "oneOf": [{ "$ref": "#/$defs/Team" }, { "type": "null" }],
+          "description": "Home team (null for knockout matches where teams are not yet determined)"
+        },
+        "Away": {
+          "oneOf": [{ "$ref": "#/$defs/Team" }, { "type": "null" }],
+          "description": "Away team (null for knockout matches where teams are not yet determined)"
+        },
+        "Stadium": {
+          "$ref": "#/$defs/Stadium"
+        },
+        "Officials": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/Official" },
+          "description": "Match officials (referees)"
+        },
+        "Properties": {
+          "$ref": "#/$defs/MatchProperties"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

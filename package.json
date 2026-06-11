@@ -1,0 +1,58 @@
+{
+  "name": "fifa-matches-api",
+  "version": "1.0.0",
+  "description": "TypeScript wrapper for the FIFA matches API, for example for retrieving data about the 2026 FIFA World Cup matches.",
+  "keywords": [
+    "api",
+    "fifa",
+    "matches",
+    "soccer",
+    "world cup"
+  ],
+  "homepage": "https://github.com/ErikMichelson/fifa-matches-api#readme",
+  "bugs": "https://github.com/ErikMichelson/fifa-matches-api/issues",
+  "license": "MIT",
+  "author": {
+    "name": "Erik Michelson",
+    "email": "github@erik.michelson.eu",
+    "url": "https://erik.michelson.eu"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ErikMichelson/fifa-matches-api.git"
+  },
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.cts",
+  "unpkg": "./dist/index.iife.js",
+  "jsdelivr": "./dist/index.iife.js",
+  "exports": {
+    ".": {
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.cjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "generate-types": "json2ts -i schema/fifa-matches-api.schema.json -o src/types.ts -e",
+    "build": "vp pack",
+    "dev": "vp pack --watch",
+    "check": "vp check",
+    "fix": "vp check --fix",
+    "prepublishOnly": "vp run build"
+  },
+  "devDependencies": {
+    "@typescript/native-preview": "7.0.0-dev.20260509.2",
+    "@vitest/coverage-v8": "^4.1.8",
+    "json-schema-to-typescript": "^15.0.4",
+    "vite-plus": "catalog:"
+  },
+  "packageManager": "pnpm@11.5.2"
+}
